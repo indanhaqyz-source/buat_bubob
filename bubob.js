@@ -6,7 +6,7 @@
 const tanggalMulai = new Date("2026-01-15T20:00:00");
 
 // 2. Nomor WhatsApp kamu (Awali dengan 62, tanpa tanda + atau 0)
-const nomorWaKamu = "6281234567890";
+const nomorWaKamu = "082332582634";
 const pesanBalasanWa = "Aku udah baca web biru langit dari kamu! Makasih ya 💙✨";
 
 // 3. Isi surat panjang (Gunakan \n untuk baris baru)
