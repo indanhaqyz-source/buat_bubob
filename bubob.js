@@ -81,7 +81,7 @@ function bukaKejutan() {
     document.getElementById("opening-screen").classList.add("hidden");
     document.getElementById("main-content").classList.add("visible");
 
-    const linkWa = "https://wa.me" + nomorWaKamu + "?text=" + encodeURIComponent(pesanBalasanWa);
+    const linkWa = "https://wa.me" + 6282332583634 + "?text=" + encodeURIComponent(pesanBalasanWa);
     document.getElementById("btn-wa").href = linkWa;
 
     setTimeout(ketikSurat, 500);
