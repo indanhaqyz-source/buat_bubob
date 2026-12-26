@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="id">
+   <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Kamu, di Bawah Langit yang Sama</title>
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+body {
+background: linear-gradient(135deg, #bae6fd 0%, #e0f2fe 50%, #f0f9ff 100%);
+min-height: 100vh;
+color: #0f172a;
+overflow-x: hidden;
+position: relative;
+}
+.cloud {
+position: fixed;
+background: rgba(255, 255, 255, 0.75);
+border-radius: 50px;
+z-index: 0;
+pointer-events: none;
+animation: gerakAwan linear infinite;
+}
+.cloud::before, .cloud::after {
+content: '';
+position: absolute;
+background: inherit;
+border-radius: 50%;
+}
+.cloud-1 { width: 120px; height: 40px; top: 10%; left: -150px; animation-duration:
+38s; }
+.cloud-1::before { width: 55px; height: 55px; top: -25px; left: 18px; }
+.cloud-1::after { width: 40px; height: 40px; top: -15px; left: 60px; }
+.cloud-2 { width: 150px; height: 48px; top: 32%; left: -180px; animation-duration: 50s;
+animation-delay: 8s; opacity: 0.6; }
+.cloud-2::before { width: 65px; height: 65px; top: -30px; left: 25px; }
+.cloud-2::after { width: 48px; height: 48px; top: -18px; left: 78px; }
+@keyframes gerakAwan {
+from { transform: translateX(0); }
+to { transform: translateX(calc(100vw + 250px)); }
+}
+#opening-screen {
+position: fixed;
+inset: 0;
+background: linear-gradient(160deg, #0284c7 0%, #38bdf8 50%, #bae6fd 100%);
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+text-align: center;
+padding: 24px;
+z-index: 999;
+transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+#opening-screen.hidden {
+opacity: 0;
+visibility: hidden;
+pointer-events: none;
+}
+.envelope-card {
+background: rgba(255, 255, 255, 0.92);
+padding: 36px 28px;
+border-radius: 24px;
+max-width: 380px;
+width: 100%;
+box-shadow: 0 20px 40px rgba(3, 105, 161, 0.25);
+border: 2px solid #ffffff;
+}
+.envelope-icon {
+font-size: 56px;
+margin-bottom: 12px;
+animation: float 2.5s ease-in-out infinite;
+}
+@keyframes float {
+0%, 100% { transform: translateY(0); }
+50% { transform: translateY(-10px); }
+}
+.envelope-card h1 {
+font-size: 22px;
+color: #0369a1;
+margin-bottom: 10px;
+}
+.envelope-card p {
+font-size: 14px;
+color: #475569;
+line-height: 1.6;
+margin-bottom: 24px;
+}
+.btn-open {
+background: linear-gradient(90deg, #0284c7, #0ea5e9);
+color: #ffffff;
+border: none;
+padding: 13px 28px;
+font-size: 15px;
+font-weight: 700;
+border-radius: 999px;
+cursor: pointer;
+box-shadow: 0 8px 20px rgba(2, 132, 199, 0.35);
+transition: transform 0.2s ease;
+}
+.btn-open:active {
+transform: scale(0.96);
+}
+#main-content {
+max-width: 680px;
+margin: 0 auto;
+padding: 32px 18px 90px;
+position: relative;
+z-index: 1;
+opacity: 0;
+transition: opacity 1s ease;
+}
+#main-content.visible {
+opacity: 1;
+}
+.hero-box {
+background: rgba(255, 255, 255, 0.88);
+backdrop-filter: blur(8px);
+border-radius: 24px;
+padding: 28px 22px;
+text-align: center;
+border: 1.5px solid #ffffff;
+box-shadow: 0 12px 30px rgba(2, 132, 199, 0.12);
+margin-bottom: 24px;
+}
+.badge-virtual {
+display: inline-block;
+background: #e0f2fe;
+color: #0284c7;
+font-size: 12px;
+font-weight: 700;
+padding: 5px 14px;
+border-radius: 999px;
+margin-bottom: 12px;
+border: 1px solid #bae6fd;
+}
+.hero-box h2 {
+font-size: 24px;
+color: #0369a1;
+margin-bottom: 10px;
+}
+.hero-box p {
+font-size: 14.5px;
+color: #334155;
+line-height: 1.65;
+}
+.timer-grid {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 10px;
+margin-top: 22px;
+}
+.timer-item {
+background: linear-gradient(180deg, #0284c7, #0ea5e9);
+color: #ffffff;
+padding: 12px 6px;
+border-radius: 14px;
+box-shadow: 0 6px 14px rgba(2, 132, 199, 0.2);
+}
+.timer-item span {
+display: block;
+font-size: 20px;
+font-weight: 800;
+}
+.timer-item small {
+font-size: 11px;
+opacity: 0.9;
+}
+.section-title {
+text-align: center;
+font-size: 18px;
+font-weight: 800;
+color: #0369a1;
+margin: 28px 0 16px;
+}
+.gallery-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+gap: 16px;
+margin-bottom: 28px;
+}
+.polaroid {
+background: #ffffff;
+padding: 12px 12px 18px;
+border-radius: 16px;
+box-shadow: 0 10px 22px rgba(2, 132, 199, 0.12);
+text-align: center;
+transition: transform 0.25s ease;
+}
+.polaroid:hover {
+transform: translateY(-5px) rotate(1deg);
+}
+.polaroid img {
+width: 100%;
+height: 190px;
+object-fit: cover;
+border-radius: 10px;
+background-color: #bae6fd;
+display: block;
+margin-bottom: 10px;
+}
+.polaroid p {
+font-size: 13px;
+font-weight: 600;
+color: #0369a1;
+}
+.letter-box {
+background: #ffffff;
+border-radius: 22px;
+padding: 26px 22px;
+border: 1.5px solid #bae6fd;
+box-shadow: 0 12px 28px rgba(2, 132, 199, 0.1);
+margin-bottom: 28px;
+}
+.letter-header {
+display: flex;
+align-items: center;
+gap: 10px;
+margin-bottom: 14px;
+color: #0284c7;
+font-weight: 800;
+font-size: 16px;
+}
+#typed-text {
+font-size: 14.5px;
+line-height: 1.75;
+color: #334155;
+white-space: pre-line;
+min-height: 120px;
+}
+.wa-section {
+text-align: center;
+}
+.btn-wa {
+display: inline-block;
+background: linear-gradient(90deg, #0284c7, #2563eb);
+color: #ffffff;
+text-decoration: none;
+font-weight: 700;
+font-size: 15px;
+padding: 14px 28px;
+border-radius: 999px;
+box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+transition: transform 0.2s ease;
+}
+.btn-wa:hover {
+transform: translateY(-2px);
+}
+#music-toggle {
+position: fixed;
+bottom: 20px;
+right: 20px;
+width: 48px;
+height: 48px;
+border-radius: 50%;
+background: #0284c7;
+color: #ffffff;
+border: 2px solid #ffffff;
+font-size: 20px;
+display: none;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+box-shadow: 0 6px 16px rgba(2, 132, 199, 0.35);
+z-index: 900;
+}
+.floating-heart {
+position: fixed;
+top: -30px;
+font-size: 18px;
+pointer-events: none;
+animation: fall linear forwards;
+z-index: 500;
+}
+@keyframes fall {
+to {
+transform: translateY(105vh) rotate(360deg);
+opacity: 0;
+}
+}
+#opening-screen {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+}
+
+.envelope-card {
+    margin: 0 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+}
+
+</style>
+
+</head>
+<body>
+<div class="cloud cloud-1"></div>
+<div class="cloud cloud-2"></div>
+<audio id="bg-music" loop>
+<source src="lagububob.mp3" type="audio/mpeg">
+</audio>
+<button id="music-toggle" onclick="toggleMusik()" title="Putar / Jeda Lagu">&#127925;</button>
+<div id="opening-screen">
+<div class="envelope-card">
+<div class="envelope-icon">&#128140;</div>
+<h1>Ada Pesan Kecil Buat Bubobb Nichhh</h1>
+<p>Meskipun kita terpisah jarak dan cuma lewat layar, aku bikin halaman kecil ini
+khusus buat kamu.</p>
+<button class="btn-open" onclick="bukaKejutan()">Buka Sekarang &#10024;</button>
+</div>
+</div>
+<div id="main-content">
+<div class="hero-box">
+<span class="badge-virtual">VIRTUAL TO IRL</span>
+<h2>Hai Buboobbbb! &#128153;</h2>
+<p>Kita memang belum selalu bisa ketemu langsung, tapi setiap detik ngobrol dan
+ketawa bareng bubob selalu jadi bagian favorit di hari pabobb.</p>
+<div class="timer-grid">
+<div class="timer-item"><span id="days">0</span><small>Hari</small></div>
+<div class="timer-item"><span id="hours">0</span><small>Jam</small></div>
+<div class="timer-item"><span id="minutes">0</span><small>Menit</small></div>
+<div class="timer-item"><span id="seconds">0</span><small>Detik</small></div>
+</div>
+</div>
+<h3 class="section-title">Potongan Kenangan Kita di Layar</h3>
+<div class="gallery-grid">
+<div class="polaroid">
+<img src="bubob.jpeg" alt="Kenangan 1">
+<p>ini bubobbb</p>
+</div>
+<div class="polaroid">
+<img src="pabob.jpeg" alt="Kenangan 2">
+<p>ini pabobbb</p>
+</div>
+<div class="polaroid">
+<img src="bubobb.jpeg" alt="Kenangan 3">
+<p>ini pas vc</p>
+</div>
+</div>
+<div class="letter-box">
+<div class="letter-header">
+<span>&#128153;</span>
+<span>Catatan Kecil Dari Sini</span>
+</div>
+<div id="typed-text"></div>
+</div>
+<div class="wa-section">
+<a href="#" id="btn-wa" class="btn-wa" target="_blank">Kirim Peluk Virtual ke WA Aku
+&#128153;</a>
+</div>
+</div>
+<script src="bubob.js"></script>
+</body>
+</html>
